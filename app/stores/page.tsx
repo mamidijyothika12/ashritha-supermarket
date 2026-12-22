@@ -1,0 +1,3 @@
+import type { Metadata } from 'next'; import PageIntro from '@/components/PageIntro'; import StoreDirectory from '@/components/StoreDirectory';
+export const metadata: Metadata = { title: 'Find a store' };
+export default function Stores(){return <><PageIntro eyebrow="YOUR NEIGHBOURHOOD, YOUR EVERYDAY" title="Find an Ashritha\nstore near you." description="Browse our store directory. The entries below are illustrative samples for this website demonstration; verified store details will be added when supplied."/><section className="section section-cream"><div className="section-wrap"><StoreDirectory/></div></section></>;}

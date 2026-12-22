@@ -1,0 +1,4 @@
+import { test, expect } from '@playwright/test';
+test('home page loads and navigation reaches departments', async ({ page }) => { await page.goto('/'); await expect(page.getByRole('heading', { name: /Fresh everyday essentials/i })).toBeVisible(); await page.getByRole('link', { name: /Explore departments/i }).first().click(); await expect(page).toHaveURL(/departments/); });
+test('store search shows an empty state', async ({ page }) => { await page.goto('/stores/'); await page.getByRole('textbox', { name: /Search by store or area/i }).fill('no matching store'); await expect(page.getByText('No sample stores found')).toBeVisible(); });
+test('all key routes load directly', async ({ page }) => { for (const route of ['/departments/','/experience/','/stores/','/about/','/contact/','/privacy/']) { await page.goto(route); await expect(page.locator('main')).toBeVisible(); } });
